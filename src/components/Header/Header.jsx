@@ -62,12 +62,14 @@ export default function Header() {
                 <Headphones size={24} />
               </button>
             </Link>
-            <button className={styles.signInBtn}>
-              <div className={styles.userIconBg}>
-                <User size={18} />
-              </div>
-              Sign In
-            </button>
+            <Link href="/book" passHref>
+              <button className={styles.signInBtn}>
+                <div className={styles.userIconBg}>
+                  <CalendarDays size={18} />
+                </div>
+                Book your event
+              </button>
+            </Link>
           </div>
         </div>
       </header>

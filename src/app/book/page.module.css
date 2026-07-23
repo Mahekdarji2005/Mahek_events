@@ -1,0 +1,19 @@
+.main {
+  min-height: 100vh;
+  padding-bottom: 5rem;
+  background-color: #fcfcfc;
+}
+
+.contentContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .contentContainer {
+    grid-template-columns: 2fr 1fr;
+  }
+}

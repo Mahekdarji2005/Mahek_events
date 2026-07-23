@@ -27,18 +27,43 @@
   }
 }
 
-.brandColumn .logo {
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: white;
+.logoBox {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
   text-decoration: none;
-  display: inline-block;
+  background-color: transparent;
+  padding: 0;
   margin-bottom: 1.5rem;
-  letter-spacing: -0.02em;
 }
 
-.logoHighlight {
-  color: #a855f7;
+.logoText {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.brandName {
+  font-family: var(--font-heading), serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: #115e59; /* Teal color */
+  font-style: italic;
+}
+
+.brandSub {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #f1f5f9; /* Light text for dark footer */
+}
+
+.tagline {
+  font-size: 0.65rem;
+  color: #94a3b8; /* Light gray text for dark footer */
+  letter-spacing: 0.05em;
+  margin-top: -4px;
 }
 
 .description {

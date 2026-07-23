@@ -1,0 +1,78 @@
+.banner {
+  width: 100%;
+  min-height: 250px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image: url('https://images.unsplash.com/photo-1530103862676-de88b485fe6c?q=80&w=2000&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  padding: 3rem 1rem;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 240, 245, 0.85); /* Light pinkish overlay */
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.subtitle {
+  font-family: var(--font-outfit), cursive;
+  color: #e57373;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.title {
+  color: #7b1fa2; /* Purple */
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin: 0;
+  margin-bottom: 0.5rem;
+}
+
+.description {
+  color: #4a4a4a;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.line {
+  height: 1px;
+  width: 50px;
+  background-color: #e57373;
+}
+
+.heart {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.5rem;
+  }
+}

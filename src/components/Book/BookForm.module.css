@@ -1,0 +1,361 @@
+.formContainer {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  padding: 2rem;
+  border: 1px solid #f0f0f0;
+}
+
+.section {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.sectionTitle {
+  font-family: var(--font-outfit);
+  color: #7b1fa2;
+  font-size: 1.25rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.req {
+  color: #e53935;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .grid2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.grid4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .grid4 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid4 {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.inputGroup label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.inputGroup input,
+.inputGroup select {
+  padding: 0.75rem 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.2s;
+  background-color: #fafafa;
+}
+
+.inputGroup input:focus,
+.inputGroup select:focus {
+  border-color: #9c27b0;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(156, 39, 176, 0.1);
+}
+
+.eventGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .eventGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .eventGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.eventCard {
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  background-color: #fff;
+}
+
+.eventCard:hover {
+  border-color: #e57373;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(229, 115, 115, 0.1);
+}
+
+.activeCard {
+  border-color: #9c27b0;
+  background-color: rgba(156, 39, 176, 0.05);
+}
+
+.eventIcon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.eventName {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4a4a4a;
+}
+
+.checkIcon {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #9c27b0;
+  color: white;
+  border-radius: 50%;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.venueType {
+  margin-top: 1.5rem;
+}
+
+.subLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #333;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.radioGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.radioLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #555;
+  cursor: pointer;
+}
+
+.grid2Theme {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .grid2Theme {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #555;
+  cursor: pointer;
+}
+
+.budgetWrap {
+  margin-top: 1rem;
+}
+
+.budgetLabelWrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  color: #555;
+}
+
+.budgetValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #7b1fa2;
+  font-family: var(--font-outfit);
+}
+
+.slider {
+  width: 100%;
+  -webkit-appearance: none;
+  height: 6px;
+  background: #e0e0e0;
+  border-radius: 3px;
+  outline: none;
+  margin-bottom: 0.5rem;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #9c27b0;
+  cursor: pointer;
+}
+
+.budgetMinMax {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.helperText {
+  font-size: 0.85rem;
+  color: #777;
+  margin-bottom: 1rem;
+  margin-top: -0.5rem;
+}
+
+.textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+  resize: vertical;
+  background-color: #fafafa;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.textarea:focus {
+  border-color: #9c27b0;
+  background-color: #fff;
+}
+
+.uploadGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .uploadGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.uploadBox {
+  border: 1px dashed #d0d0d0;
+  border-radius: 8px;
+  padding: 1.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  background-color: #fafafa;
+}
+
+.uploadBox:hover {
+  border-color: #9c27b0;
+  background-color: rgba(156, 39, 176, 0.02);
+}
+
+.uploadIcon {
+  color: #9c27b0;
+  opacity: 0.7;
+}
+
+.uploadText {
+  display: flex;
+  flex-direction: column;
+}
+
+.uploadText strong {
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.uploadText span {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.submitBtn {
+  width: 100%;
+  background-color: #9c27b0;
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.submitBtn:hover {
+  background-color: #7b1fa2;
+}
+
+.submitHelper {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #777;
+  margin-top: 1rem;
+}

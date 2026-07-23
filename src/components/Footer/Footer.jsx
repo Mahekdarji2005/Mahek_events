@@ -7,8 +7,12 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.footerContent}`}>
         <div className={styles.brandColumn}>
-          <Link href="/" className={styles.logo}>
-            <span className={styles.logoHighlight}>Mahek</span> Events
+          <Link href="/" className={styles.logoBox}>
+            <div className={styles.logoText}>
+              <span className={styles.brandName}>Mahek</span>
+              <span className={styles.brandSub}>EVENTS</span>
+            </div>
+            <div className={styles.tagline}>We Decorate. You Celebrate.</div>
           </Link>
           <p className={styles.description}>
             Elevating your special moments with premium, bespoke decorations across Halol, Vadodara, and Ahemdabad. We bring your dream celebrations to life.
