@@ -3,25 +3,158 @@
   background: linear-gradient(135deg, #f0fbfa 0%, #fffbf8 100%);
   position: relative;
   overflow: hidden;
-  padding: 2rem 0 4rem;
+  padding: 4.5rem 0 3.5rem;
 }
 
 .heroContainer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 3rem;
+  justify-content: center;
+  text-align: center;
+  max-width: 100%;
+  width: 100%;
+  padding: 0 2.5rem;
 }
 
 .heroContent {
+  position: relative;
   flex: 1;
-  max-width: 600px;
+  max-width: 100%;
   z-index: 2;
+}
+
+.butterfliesLayer {
+  position: absolute;
+  inset: -20px -40px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.butterfly {
+  position: absolute;
+  width: 38px;
+  height: 34px;
+  filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.12));
+}
+
+.butterflySvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wingLeft {
+  transform-origin: 32px 30px;
+  animation: flapLeft 0.42s ease-in-out infinite alternate;
+}
+
+.wingRight {
+  transform-origin: 32px 30px;
+  animation: flapRight 0.42s ease-in-out infinite alternate;
+}
+
+@keyframes flapLeft {
+  from {
+    transform: scaleX(1) rotate(0deg);
+  }
+  to {
+    transform: scaleX(0.35) rotate(8deg);
+  }
+}
+
+@keyframes flapRight {
+  from {
+    transform: scaleX(1) rotate(0deg);
+  }
+  to {
+    transform: scaleX(0.35) rotate(-8deg);
+  }
+}
+
+.butterfly1 {
+  top: 12%;
+  left: 6%;
+  width: 42px;
+  animation: floatPathA 7.5s ease-in-out infinite;
+}
+
+.butterfly2 {
+  top: 6%;
+  right: 8%;
+  width: 36px;
+  animation: floatPathB 8.2s ease-in-out -1.5s infinite;
+}
+
+.butterfly3 {
+  top: 44%;
+  left: -2%;
+  width: 32px;
+  animation: floatPathB 6.8s ease-in-out -3s infinite;
+}
+
+.butterfly4 {
+  top: 46%;
+  right: -1%;
+  width: 40px;
+  animation: floatPathA 7.8s ease-in-out -2.2s infinite;
+}
+
+.butterfly5 {
+  bottom: 22%;
+  left: 12%;
+  width: 30px;
+  animation: floatPathA 6.5s ease-in-out -4s infinite;
+}
+
+.butterfly6 {
+  bottom: 20%;
+  right: 11%;
+  width: 34px;
+  animation: floatPathB 7.2s ease-in-out -0.8s infinite;
+}
+
+@keyframes floatPathA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-10deg);
+  }
+  25% {
+    transform: translate3d(18px, -16px, 0) rotate(6deg);
+  }
+  50% {
+    transform: translate3d(32px, 6px, 0) rotate(12deg);
+  }
+  75% {
+    transform: translate3d(12px, 18px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes floatPathB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(10deg);
+  }
+  25% {
+    transform: translate3d(-18px, -14px, 0) rotate(-8deg);
+  }
+  50% {
+    transform: translate3d(-28px, 8px, 0) rotate(-14deg);
+  }
+  75% {
+    transform: translate3d(-10px, 16px, 0) rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wingLeft,
+  .wingRight,
+  .butterfly {
+    animation: none;
+  }
 }
 
 .badge {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 1rem;
   font-size: 0.75rem;
   font-weight: 700;
@@ -62,127 +195,11 @@
   font-size: 1.05rem;
   line-height: 1.6;
   color: var(--text-light);
-  margin-bottom: 2rem;
-  max-width: 90%;
-}
-
-.buttonGroup {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  flex-wrap: wrap;
-  margin-bottom: 3rem;
-}
-
-.clientReviews {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.avatars {
-  display: flex;
-}
-
-.avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: #e2e8f0;
-  border: 2px solid white;
-  margin-left: -10px;
-}
-
-.avatar:first-child {
-  margin-left: 0;
-  background-color: #cbd5e1;
-}
-.avatar:nth-child(2) { background-color: #94a3b8; }
-.avatar:nth-child(3) { background-color: #64748b; }
-.avatar:nth-child(4) { background-color: #475569; }
-
-.reviewText {
-  display: flex;
-  flex-direction: column;
-}
-
-.reviewText strong {
-  font-size: 0.85rem;
-  color: var(--text-dark);
-}
-
-.stars {
-  display: flex;
-  gap: 2px;
-  margin-top: 2px;
-}
-
-.heroImageWrapper {
-  flex: 1;
-  position: relative;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  z-index: 1;
-}
-
-.heroImage {
-  border-radius: 20px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-  object-fit: cover;
-  max-width: 100%;
-  height: auto;
-}
-
-.floatingCard {
-  position: absolute;
-  bottom: 20px;
-  right: -20px;
-  background: white;
-  padding: 1.25rem;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  z-index: 10;
-}
-
-.cardIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cardContent {
-  display: flex;
-  flex-direction: column;
-}
-
-.cardNumber {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-dark);
-  line-height: 1;
-  margin-bottom: 0.25rem;
-}
-
-.cardText {
-  font-size: 0.75rem;
-  color: var(--text-light);
-  margin-bottom: 0.25rem;
+  margin: 0 auto;
+  max-width: 780px;
 }
 
 @media (max-width: 992px) {
-  .heroContainer {
-    flex-direction: column;
-    text-align: center;
-  }
-  
-  .badge {
-    justify-content: center;
-  }
-  
   .badgeLine {
     display: none;
   }
@@ -190,36 +207,19 @@
   .title {
     font-size: 3rem;
   }
-  
-  .description {
-    margin: 0 auto 2rem auto;
-  }
-  
-  .buttonGroup {
-    justify-content: center;
-  }
-  
-  .clientReviews {
-    justify-content: center;
-  }
-  
-  .floatingCard {
-    right: 10px;
-    bottom: -10px;
-  }
 }
 
 @media (max-width: 576px) {
   .title {
     font-size: 2.5rem;
   }
-  
-  .buttonGroup {
-    flex-direction: column;
-    width: 100%;
+
+  .butterfliesLayer {
+    inset: -10px -8px;
   }
-  
-  .buttonGroup button {
-    width: 100%;
+
+  .butterfly {
+    width: 28px;
+    height: 25px;
   }
 }

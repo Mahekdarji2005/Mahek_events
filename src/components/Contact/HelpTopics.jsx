@@ -45,7 +45,7 @@ export default function HelpTopics() {
     <section className={`container ${styles.topicsSection}`}>
       <div className={styles.header}>
         <h2 className={styles.title}>How can we help?</h2>
-        <p className={styles.subtitle}>Pick a topic and we'll point you the right way.</p>
+        <p className={styles.subtitle}>Pick a topic and we&apos;ll point you the right way.</p>
       </div>
 
       <div className={styles.grid}>

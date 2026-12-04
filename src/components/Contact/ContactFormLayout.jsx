@@ -71,7 +71,7 @@ export default function ContactFormLayout() {
           </div>
           <div>
             <h3>Send us a message</h3>
-            <p>We'll never share your details.</p>
+            <p>We&apos;ll never share your details.</p>
           </div>
         </div>
 

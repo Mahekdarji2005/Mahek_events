@@ -1,0 +1,729 @@
+.section {
+  --theme-accent: #db2777;
+  --theme-bg: #fce8f3;
+  --theme-glow: rgba(219, 39, 119, 0.22);
+  --theme-ring: rgba(219, 39, 119, 0.22);
+  --balloon-1: #f472b6;
+  --balloon-2: #fbcfe8;
+  --balloon-3: #e879f9;
+  padding: 5rem 0 4.5rem;
+  background-color: var(--theme-bg);
+  background-image: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0.15) 52%,
+      rgba(255, 255, 255, 0.72) 100%);
+  transition: background-color 0.75s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sky Effects Layer (Flying Balloons, Falling Flowers, Poppers, Teddies, Crackers) */
+.skyEffectsLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.effectSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.flyingBalloon {
+  position: absolute;
+  bottom: -160px;
+  opacity: 0.78;
+  will-change: transform, opacity;
+  animation: flyBalloon var(--fly-duration, 16s) linear var(--fly-delay, 0s) infinite;
+}
+
+.balloonSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.1));
+}
+
+@keyframes flyBalloon {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.78;
+  }
+
+  50% {
+    transform: translate3d(var(--fly-sway, 18px), -460px, 0) rotate(5deg);
+    opacity: 0.82;
+  }
+
+  90% {
+    opacity: 0.72;
+  }
+
+  100% {
+    transform: translate3d(calc(var(--fly-sway, 18px) * -0.5), -940px, 0) rotate(-4deg);
+    opacity: 0;
+  }
+}
+
+/* Falling Flowers & Petals */
+.fallingFlower {
+  position: absolute;
+  top: -55px;
+  will-change: transform, opacity;
+  animation: fallFlower var(--fall-duration, 10s) linear var(--fall-delay, 0s) infinite;
+  filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.08));
+}
+
+@keyframes fallFlower {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.92;
+  }
+
+  50% {
+    transform: translate3d(var(--fall-sway, 26px), 420px, 0) rotate(calc(var(--fall-spin, 240deg) * 0.5));
+    opacity: 0.88;
+  }
+
+  90% {
+    opacity: 0.75;
+  }
+
+  100% {
+    transform: translate3d(calc(var(--fall-sway, 26px) * -0.4), 860px, 0) rotate(var(--fall-spin, 240deg));
+    opacity: 0;
+  }
+}
+
+/* Party Poppers & Confetti */
+.popperCone {
+  position: absolute;
+  top: 24%;
+  width: 68px;
+  filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.12));
+}
+
+.popperLeft {
+  left: 4%;
+  animation: popperKickLeft 3.4s ease-in-out infinite;
+}
+
+.popperRight {
+  right: 4%;
+  animation: popperKickRight 3.4s ease-in-out infinite;
+}
+
+@keyframes popperKickLeft {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+
+  14% {
+    transform: translate3d(-4px, 4px, 0) scale(0.92) rotate(-8deg);
+  }
+
+  26% {
+    transform: translate3d(6px, -6px, 0) scale(1.1) rotate(6deg);
+  }
+}
+
+@keyframes popperKickRight {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+
+  14% {
+    transform: translate3d(4px, 4px, 0) scale(0.92) rotate(8deg);
+  }
+
+  26% {
+    transform: translate3d(-6px, -6px, 0) scale(1.1) rotate(-6deg);
+  }
+}
+
+.confettiPiece {
+  position: absolute;
+  will-change: transform, opacity;
+  animation: burstConfetti var(--conf-dur, 3.6s) cubic-bezier(0.22, 1, 0.36, 1) var(--conf-delay, 0s) infinite;
+}
+
+.confettiRect {
+  display: block;
+  width: 10px;
+  height: 6px;
+  border-radius: 2px;
+}
+
+.confettiDot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+@keyframes burstConfetti {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.3) rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.95;
+  }
+
+  55% {
+    transform: translate3d(var(--conf-dx, 80px), var(--conf-dy, -90px), 0) scale(1) rotate(calc(var(--conf-rot, 300deg) * 0.55));
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translate3d(calc(var(--conf-dx, 80px) * 1.25), calc(var(--conf-dy, -90px) + 210px), 0) scale(0.75) rotate(var(--conf-rot, 300deg));
+    opacity: 0;
+  }
+}
+
+/* Teddy Bears Animation */
+.teddyActor {
+  position: absolute;
+  will-change: transform;
+  filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.12));
+  animation: floatTeddy var(--teddy-dur, 5.6s) ease-in-out var(--teddy-delay, 0s) infinite;
+}
+
+@keyframes floatTeddy {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg) scale(1);
+  }
+
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(5deg) scale(1.04);
+  }
+}
+
+/* Crackers / Firework Bursts */
+.crackerBurst {
+  position: absolute;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: crackerBurst var(--burst-dur, 3s) ease-out var(--burst-delay, 0s) infinite;
+}
+
+@keyframes crackerBurst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.12) rotate(0deg);
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 0.95;
+  }
+
+  65% {
+    transform: translate(-50%, -50%) scale(1.05) rotate(22deg);
+    opacity: 0.82;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.32) rotate(36deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .flyingBalloon,
+  .fallingFlower,
+  .popperLeft,
+  .popperRight,
+  .confettiPiece,
+  .teddyActor,
+  .crackerBurst {
+    animation: none;
+  }
+
+  .flyingBalloon {
+    bottom: 45%;
+    opacity: 0.35;
+  }
+
+  .fallingFlower {
+    top: 25%;
+    opacity: 0.45;
+  }
+
+  .confettiPiece {
+    opacity: 0.4;
+  }
+
+  .crackerBurst {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+.container {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sectionHeader {
+  text-align: center;
+  max-width: 680px;
+  margin-bottom: 2.25rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--theme-ring);
+  color: var(--theme-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  margin-bottom: 0.9rem;
+  transition: color 0.6s ease, border-color 0.6s ease;
+}
+
+.title {
+  font-size: 2.5rem;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.75rem;
+}
+
+.highlight {
+  color: var(--theme-accent);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  transition: color 0.6s ease;
+}
+
+.subtitle {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+/* Semi-Circle Orbital Stage */
+.orbitWrapper {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+}
+
+.orbitStage {
+  --rx: 560px;
+  --ry: 350px;
+  --card-w: 244px;
+  --card-h: 274px;
+  position: relative;
+  width: 100%;
+  height: 585px;
+  overflow: hidden;
+}
+
+.ringsLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.outerRing,
+.mainRing,
+.innerRing {
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+}
+
+.outerRing {
+  width: calc(var(--rx) * 2.2);
+  height: calc(var(--ry) * 2.2);
+  border: 1px dashed var(--theme-ring);
+  transition: border-color 0.6s ease;
+}
+
+.mainRing {
+  width: calc(var(--rx) * 2);
+  height: calc(var(--ry) * 2);
+  border: 1.5px solid var(--theme-ring);
+  box-shadow: 0 0 40px var(--theme-glow);
+  transition: border-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+.innerRing {
+  width: calc(var(--rx) * 1.24);
+  height: calc(var(--ry) * 1.08);
+  border: 1px dashed var(--theme-ring);
+  transition: border-color 0.6s ease;
+}
+
+.ambientGlow {
+  position: absolute;
+  left: 50%;
+  bottom: -40px;
+  width: 680px;
+  height: 300px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center,
+      var(--theme-glow) 0%,
+      transparent 70%);
+  filter: blur(22px);
+  transition: background 0.7s ease;
+}
+
+.orbitAnchor {
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  width: 0;
+  height: 0;
+}
+
+/* Inner Orbit Theme-Specific Items */
+.themeOrbitItem {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 5px 12px 5px 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--theme-ring);
+  box-shadow:
+    0 8px 20px rgba(15, 23, 42, 0.08),
+    0 2px 10px var(--theme-glow);
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: fadeInItem 0.4s ease;
+}
+
+@keyframes fadeInItem {
+  from {
+    filter: blur(2px);
+  }
+
+  to {
+    filter: blur(0);
+  }
+}
+
+.themeOrbitIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--theme-accent);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.5s ease;
+}
+
+.themeOrbitLabel {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: 0.01em;
+}
+
+/* Orbiting Photograph Cards */
+.photoCard {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--card-w);
+  height: var(--card-h);
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 22px;
+  box-shadow:
+    0 18px 40px rgba(15, 23, 42, 0.16),
+    0 6px 16px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: box-shadow 0.25s ease;
+}
+
+.photoCard:hover,
+.photoCard:focus-visible {
+  outline: none;
+  box-shadow:
+    0 24px 52px var(--theme-glow),
+    0 10px 24px rgba(15, 23, 42, 0.18);
+}
+
+.photoCardActive {
+  box-shadow:
+    0 24px 52px var(--theme-glow),
+    0 10px 24px rgba(15, 23, 42, 0.14);
+}
+
+.photoFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.photoImg {
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.photoCard:hover .photoImg {
+  transform: scale(1.06);
+}
+
+.photoOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+      rgba(15, 23, 42, 0.62) 0%,
+      rgba(15, 23, 42, 0.08) 45%,
+      transparent 100%);
+  pointer-events: none;
+}
+
+.photoTag {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Centerpiece Spotlight */
+.spotlightCard {
+  position: absolute;
+  left: 50%;
+  bottom: 36px;
+  transform: translateX(-50%);
+  width: 248px;
+  max-width: calc(100% - 2rem);
+  padding: 0.72rem 0.95rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  text-align: center;
+  z-index: 45;
+}
+
+.spotlightBadge {
+  display: inline-block;
+  font-size: 0.64rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-bottom: 0.15rem;
+}
+
+.spotlightTitle {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.22rem;
+}
+
+.spotlightDesc {
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--text-light);
+  margin-bottom: 0.55rem;
+}
+
+.spotlightBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.88rem;
+  border-radius: 9999px;
+  background: var(--theme-accent);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  transition: filter 0.2s ease, transform 0.2s ease, background-color 0.6s ease;
+}
+
+.spotlightBtn:hover {
+  filter: brightness(0.9);
+  transform: translateY(-1px);
+}
+
+.horizonLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 32px;
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      var(--theme-ring) 20%,
+      var(--theme-accent) 50%,
+      var(--theme-ring) 80%,
+      transparent 100%);
+  opacity: 0.55;
+  z-index: 26;
+  pointer-events: none;
+  transition: background 0.6s ease;
+}
+
+@media (max-width: 960px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .orbitStage {
+    height: 430px;
+  }
+
+  .photoCard {
+    border-radius: 16px;
+  }
+
+  .photoFrame {
+    border-radius: 16px;
+  }
+
+  .themeOrbitItem {
+    padding: 4px 10px 4px 5px;
+  }
+
+  .themeOrbitIcon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .themeOrbitLabel {
+    font-size: 0.68rem;
+  }
+
+  .spotlightCard {
+    width: 224px;
+    padding: 0.65rem 0.85rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .orbitStage {
+    height: 310px;
+  }
+
+  .orbitAnchor {
+    bottom: 20px;
+  }
+
+  .outerRing,
+  .mainRing,
+  .innerRing {
+    bottom: 20px;
+  }
+
+  .horizonLine {
+    bottom: 20px;
+  }
+
+  .photoCard {
+    border-radius: 14px;
+  }
+
+  .photoFrame {
+    border-radius: 14px;
+  }
+
+  .photoTag {
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    padding: 2px 5px;
+    font-size: 0.62rem;
+    border-radius: 6px;
+  }
+
+  .themeOrbitItem {
+    padding: 3px 8px 3px 4px;
+    gap: 0.3rem;
+  }
+
+  .themeOrbitIcon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .themeOrbitLabel {
+    font-size: 0.62rem;
+  }
+
+  .spotlightCard {
+    position: static;
+    transform: none;
+    margin: 0.75rem auto 0.25rem;
+    width: calc(100% - 2rem);
+    max-width: 280px;
+  }
+
+  .popperCone {
+    width: 44px;
+    top: 16%;
+  }
+
+  .teddyActor {
+    scale: 0.72;
+  }
+}

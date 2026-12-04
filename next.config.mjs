@@ -6,6 +6,14 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'images.unsplash.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'cdn.7eventzz.com',
+      },
+      {
+        protocol: 'https',
+        hostname: '7eventzz.com',
+      },
     ],
   },
 };
