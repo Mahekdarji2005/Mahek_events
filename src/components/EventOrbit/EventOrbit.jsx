@@ -329,7 +329,7 @@ export default function EventOrbit() {
       <div className={`container ${styles.container}`}>
         <div className={styles.sectionHeader}>
           <h2 className={styles.title}>
-            Moments That Revolve Around{' '}
+            Moments Around{' '}
             <span className={styles.highlight}>Your Joy</span>
           </h2>
         </div>
