@@ -108,7 +108,7 @@ export default function BookSidebar() {
         <p className={styles.contactDesc}>Our team is ready to help you plan your perfect event!</p>
         <ul className={styles.contactList}>
           <li><Phone size={16} /> +91 9316049623</li>
-          <li><Mail size={16} /> mahekdarji588@gmail.com</li>
+          <li><Mail size={16} /> mahekeventsss@gmail.com</li>
           <li><MapPin size={16} /> Vadodara, Gujarat, India</li>
         </ul>
         <div className={styles.socials}>

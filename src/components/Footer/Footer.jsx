@@ -58,7 +58,7 @@ export default function Footer() {
             </li>
             <li>
               <Mail size={18} className={styles.contactIcon} />
-              <span>mahekdarji588@gmail.com</span>
+              <span>mahekeventsss@gmail.com</span>
             </li>
             <li>
               <MapPin size={18} className={styles.contactIcon} />

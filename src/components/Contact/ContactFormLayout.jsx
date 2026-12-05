@@ -30,7 +30,7 @@ export default function ContactFormLayout() {
   const contactDetails = [
     { icon: <Phone size={20} className={styles.iconCall} />, title: "CALL US", detail: "+91 9316049623" },
     { icon: <MessageCircle size={20} className={styles.iconWhatsapp} />, title: "WHATSAPP", detail: "+91 9316049623" },
-    { icon: <Mail size={20} className={styles.iconEmail} />, title: "EMAIL US", detail: "mahekdarji588@gmail.com" },
+    { icon: <Mail size={20} className={styles.iconEmail} />, title: "EMAIL US", detail: "mahekeventsss@gmail.com" },
     { icon: <Clock size={20} className={styles.iconClock} />, title: "WORKING HOURS", detail: "Mon - Sun : 10:00 AM - 7:00 PM" },
     { icon: <MapPin size={20} className={styles.iconMap} />, title: "FIND US", detail: "Mahek_events" },
   ];

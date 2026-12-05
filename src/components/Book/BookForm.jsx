@@ -4,7 +4,7 @@ import { useState } from 'react';
 import styles from './BookForm.module.css';
 import { User, Calendar, UploadCloud, Info, CheckCircle2 } from 'lucide-react';
 
-const RECIPIENT_EMAIL = 'mahekdarji588@gmail.com';
+const RECIPIENT_EMAIL = 'mahekeventsss@gmail.com';
 
 export default function BookForm() {
   const [fullName, setFullName] = useState('');
@@ -22,6 +22,11 @@ export default function BookForm() {
   const [selectedServices, setSelectedServices] = useState(['Balloon Decoration', 'LED Name Board']);
   const [budget, setBudget] = useState(12000);
   const [specialRequirements, setSpecialRequirements] = useState('');
+  const [uploadedFiles, setUploadedFiles] = useState({
+    images: '',
+    themeRef: '',
+    invitation: '',
+  });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState('idle'); // 'idle' | 'success' | 'error'
@@ -60,38 +65,36 @@ export default function BookForm() {
     setSubmitStatus('idle');
 
     const payload = {
-      _subject: `New Event Booking Request: ${eventType} - ${fullName}`,
-      _template: 'table',
-      _replyto: email,
-      'Full Name': fullName,
-      'Mobile Number': mobile,
-      'Email Address': email,
-      'City': city,
-      'Event Address': eventAddress,
-      'Event Type': eventType,
-      'Event Date': eventDate,
-      'Preferred Time': preferredTime,
-      'Number of Guests': guests,
-      'Indoor / Outdoor': indoorOutdoor,
-      'Venue Type': venueType,
-      'Preferred Theme': theme || 'Not specified',
-      'Selected Services': selectedServices.length ? selectedServices.join(', ') : 'None',
-      'Approximate Budget (INR)': `₹${budget.toLocaleString()}`,
-      'Special Requirements': specialRequirements || 'None',
+      fullName,
+      mobile,
+      email,
+      city,
+      eventAddress,
+      eventType,
+      eventDate,
+      preferredTime,
+      guests,
+      indoorOutdoor,
+      venueType,
+      theme,
+      selectedServices,
+      budget,
+      specialRequirements,
     };
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {
+      const response = await fetch('/api/book', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Accept: 'application/json',
         },
         body: JSON.stringify(payload),
       });
 
-      if (!response.ok) {
-        throw new Error('Failed to send booking request');
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.error || 'Failed to send booking request');
       }
 
       setSubmitStatus('success');
@@ -339,27 +342,60 @@ export default function BookForm() {
         <h3 className={styles.sectionTitle}><UploadCloud size={18} /> Upload Inspiration (Optional)</h3>
         <p className={styles.helperText}>Upload images or references to help us understand your vision better</p>
         <div className={styles.uploadGrid}>
-          <div className={styles.uploadBox}>
+          <label className={styles.uploadBox} style={{ cursor: 'pointer' }}>
+            <input
+              type="file"
+              accept="image/png,image/jpeg"
+              hidden
+              onChange={(e) =>
+                setUploadedFiles((prev) => ({
+                  ...prev,
+                  images: e.target.files?.[0]?.name || '',
+                }))
+              }
+            />
             <UploadCloud size={24} className={styles.uploadIcon} />
             <div className={styles.uploadText}>
-              <strong>Upload Images</strong>
+              <strong>{uploadedFiles.images || 'Upload Images'}</strong>
               <span>JPG, PNG (Max 5MB)</span>
             </div>
-          </div>
-          <div className={styles.uploadBox}>
+          </label>
+          <label className={styles.uploadBox} style={{ cursor: 'pointer' }}>
+            <input
+              type="file"
+              accept="image/png,image/jpeg"
+              hidden
+              onChange={(e) =>
+                setUploadedFiles((prev) => ({
+                  ...prev,
+                  themeRef: e.target.files?.[0]?.name || '',
+                }))
+              }
+            />
             <UploadCloud size={24} className={styles.uploadIcon} />
             <div className={styles.uploadText}>
-              <strong>Upload Theme Reference</strong>
+              <strong>{uploadedFiles.themeRef || 'Upload Theme Reference'}</strong>
               <span>JPG, PNG (Max 5MB)</span>
             </div>
-          </div>
-          <div className={styles.uploadBox}>
+          </label>
+          <label className={styles.uploadBox} style={{ cursor: 'pointer' }}>
+            <input
+              type="file"
+              accept="image/png,image/jpeg"
+              hidden
+              onChange={(e) =>
+                setUploadedFiles((prev) => ({
+                  ...prev,
+                  invitation: e.target.files?.[0]?.name || '',
+                }))
+              }
+            />
             <UploadCloud size={24} className={styles.uploadIcon} />
             <div className={styles.uploadText}>
-              <strong>Upload Invitation Card</strong>
+              <strong>{uploadedFiles.invitation || 'Upload Invitation Card'}</strong>
               <span>JPG, PNG (Max 5MB)</span>
             </div>
-          </div>
+          </label>
         </div>
       </section>
 
