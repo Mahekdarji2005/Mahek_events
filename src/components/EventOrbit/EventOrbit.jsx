@@ -311,6 +311,7 @@ export default function EventOrbit() {
 
   return (
     <section
+      id="event-orbit"
       className={styles.section}
       aria-label="Signature Events Showcase"
       style={{

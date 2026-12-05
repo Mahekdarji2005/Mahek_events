@@ -1,3 +1,5 @@
+import Image from 'next/image';
+import Link from 'next/link';
 import styles from './Hero.module.css';
 
 const BUTTERFLIES = [
@@ -20,6 +22,38 @@ const BUTTERFLIES = [
 export default function Hero() {
   return (
     <section className={styles.heroSection}>
+      <div className={styles.heroBgLayer} aria-hidden="true">
+        <Image
+          src="/images/service2.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className={styles.heroBgImg}
+        />
+        <div className={styles.heroBgOverlay} />
+      </div>
+
+      <header className={styles.frontTopBar}>
+        <Link href="/" className={styles.topLeftLogo}>
+          <Image
+            src="/images/mahek-logo.png"
+            alt="Mahek Events"
+            width={150}
+            height={150}
+            priority
+            className={styles.topLeftLogoImg}
+          />
+        </Link>
+
+        <nav className={styles.topRightNav} aria-label="Primary">
+          <a href="#event-orbit" className={styles.frontNavLink}>Explore</a>
+          <a href="#about" className={styles.frontNavLink}>About us</a>
+          <Link href="/book" className={styles.frontNavLink}>Inquery</Link>
+          <Link href="/contact" className={styles.frontNavLink}>Reviews</Link>
+        </nav>
+      </header>
+
       <div className={styles.heroContainer}>
         <div className={styles.heroContent}>
           <div className={styles.butterfliesLayer} aria-hidden="true">

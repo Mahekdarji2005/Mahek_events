@@ -1,11 +1,22 @@
 .header {
   position: sticky;
-  top: 0;
+  top: 0.75rem;
   z-index: 50;
+  margin: 0.75rem auto 0;
+  max-width: 1280px;
+  width: calc(100% - 2rem);
+  border-radius: 9999px;
   background-color: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
+}
+
+.navLogoImg {
+  width: 60px;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0.52) contrast(1.5) saturate(1.85);
 }
 
 .headerTransparent {
@@ -213,8 +224,13 @@
 
 .categoryNav {
   position: relative;
+  margin: 0.5rem auto 0;
+  max-width: 1220px;
+  width: calc(100% - 2rem);
+  border-radius: 9999px;
   background-color: white;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
   padding: 0.75rem 0;
   z-index: 40;
 }

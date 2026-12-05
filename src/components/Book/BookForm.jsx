@@ -30,6 +30,7 @@ export default function BookForm() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState('idle'); // 'idle' | 'success' | 'error'
+  const [errorMessage, setErrorMessage] = useState('');
 
   const eventTypes = [
     { name: "Birthday Decoration", icon: "🎂" },
@@ -63,6 +64,7 @@ export default function BookForm() {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus('idle');
+    setErrorMessage('');
 
     const payload = {
       fullName,
@@ -109,7 +111,8 @@ export default function BookForm() {
       setIndoorOutdoor('');
       setTheme('');
       setSpecialRequirements('');
-    } catch {
+    } catch (err) {
+      setErrorMessage(err?.message || 'Failed to send booking request.');
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -429,7 +432,7 @@ export default function BookForm() {
             textAlign: 'center',
           }}
         >
-          Could not send automatically.{' '}
+          Could not send automatically{errorMessage ? ` (${errorMessage})` : ''}.{' '}
           <a
             href={`mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(`Event Booking Request - ${eventType}`)}&body=${mailtoBody}`}
             style={{ textDecoration: 'underline', fontWeight: 700, color: '#7f1d1d' }}

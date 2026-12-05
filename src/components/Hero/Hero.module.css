@@ -1,6 +1,5 @@
 .heroSection {
   background-color: #f8fbfa;
-  background: linear-gradient(135deg, #f0fbfa 0%, #fffbf8 100%);
   position: relative;
   overflow: hidden;
   min-height: 100vh;
@@ -8,6 +7,80 @@
   align-items: center;
   justify-content: center;
   padding: 4rem 0;
+}
+
+.heroBgLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.heroBgImg {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.35;
+  transform: scale(1.03);
+}
+
+.heroBgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(240, 251, 250, 0.78) 0%,
+    rgba(255, 251, 248, 0.72) 50%,
+    rgba(240, 251, 250, 0.82) 100%
+  );
+}
+
+.frontTopBar {
+  position: absolute;
+  top: 0.85rem;
+  left: 2.5rem;
+  right: 2.5rem;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.topLeftLogo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.topLeftLogoImg {
+  width: 130px;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0.52) contrast(1.5) saturate(1.85) drop-shadow(0 4px 14px rgba(120, 53, 15, 0.35));
+}
+
+.topRightNav {
+  display: flex;
+  align-items: center;
+  gap: 4.5rem;
+  background: transparent;
+  padding: 0.5rem 0 0;
+  border: none;
+  box-shadow: none;
+}
+
+.frontNavLink {
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0f766e;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.frontNavLink:hover {
+  color: #f97316;
+  transform: translateY(-1px);
 }
 
 .heroContainer {

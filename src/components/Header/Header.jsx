@@ -145,11 +145,14 @@ export default function Header() {
           <div className={styles.leftSection}>
             <div className={styles.logo}>
               <Link href="/">
-                <div className={styles.logoText}>
-                  <span className={styles.brandName}>Mahek</span>
-                  <span className={styles.brandSub}>EVENTS</span>
-                </div>
-                <div className={styles.tagline}>We Decorate. You Celebrate.</div>
+                <Image
+                  src="/images/mahek-logo.png"
+                  alt="Mahek Events"
+                  width={64}
+                  height={64}
+                  priority
+                  className={styles.navLogoImg}
+                />
               </Link>
             </div>
 
