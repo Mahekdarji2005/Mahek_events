@@ -2,11 +2,29 @@
 
 import { useState } from 'react';
 import styles from './BookForm.module.css';
-import { User, Calendar, MapPin, UploadCloud, Info, CheckCircle2 } from 'lucide-react';
+import { User, Calendar, UploadCloud, Info, CheckCircle2 } from 'lucide-react';
+
+const RECIPIENT_EMAIL = 'mahekdarji588@gmail.com';
 
 export default function BookForm() {
+  const [fullName, setFullName] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [email, setEmail] = useState('');
+  const [city, setCity] = useState('');
+  const [eventAddress, setEventAddress] = useState('');
   const [eventType, setEventType] = useState('Birthday Decoration');
+  const [eventDate, setEventDate] = useState('');
+  const [preferredTime, setPreferredTime] = useState('');
+  const [guests, setGuests] = useState('');
+  const [indoorOutdoor, setIndoorOutdoor] = useState('');
+  const [venueType, setVenueType] = useState('Home');
+  const [theme, setTheme] = useState('');
+  const [selectedServices, setSelectedServices] = useState(['Balloon Decoration', 'LED Name Board']);
   const [budget, setBudget] = useState(12000);
+  const [specialRequirements, setSpecialRequirements] = useState('');
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState('idle'); // 'idle' | 'success' | 'error'
 
   const eventTypes = [
     { name: "Birthday Decoration", icon: "🎂" },
@@ -23,39 +41,138 @@ export default function BookForm() {
   ];
 
   const services = [
-    "Balloon Decoration", "Paper Craft Decoration", "Flower Decoration", 
-    "Entrance Decoration", "Stage Decoration", "Photo Booth", 
-    "Welcome Board", "LED Name Board", "Cake Table Decoration", 
-    "Return Gift Table", "Customized Backdrop", "Fairy Lights", 
+    "Balloon Decoration", "Paper Craft Decoration", "Flower Decoration",
+    "Entrance Decoration", "Stage Decoration", "Photo Booth",
+    "Welcome Board", "LED Name Board", "Cake Table Decoration",
+    "Return Gift Table", "Customized Backdrop", "Fairy Lights",
     "Ring Decoration", "Welcome Standee", "Custom Props"
   ];
 
+  const toggleService = (service) => {
+    setSelectedServices((prev) =>
+      prev.includes(service) ? prev.filter((s) => s !== service) : [...prev, service]
+    );
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus('idle');
+
+    const payload = {
+      _subject: `New Event Booking Request: ${eventType} - ${fullName}`,
+      _template: 'table',
+      _replyto: email,
+      'Full Name': fullName,
+      'Mobile Number': mobile,
+      'Email Address': email,
+      'City': city,
+      'Event Address': eventAddress,
+      'Event Type': eventType,
+      'Event Date': eventDate,
+      'Preferred Time': preferredTime,
+      'Number of Guests': guests,
+      'Indoor / Outdoor': indoorOutdoor,
+      'Venue Type': venueType,
+      'Preferred Theme': theme || 'Not specified',
+      'Selected Services': selectedServices.length ? selectedServices.join(', ') : 'None',
+      'Approximate Budget (INR)': `₹${budget.toLocaleString()}`,
+      'Special Requirements': specialRequirements || 'None',
+    };
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send booking request');
+      }
+
+      setSubmitStatus('success');
+      setFullName('');
+      setMobile('');
+      setEmail('');
+      setCity('');
+      setEventAddress('');
+      setEventDate('');
+      setPreferredTime('');
+      setGuests('');
+      setIndoorOutdoor('');
+      setTheme('');
+      setSpecialRequirements('');
+    } catch {
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const mailtoBody = encodeURIComponent(
+    `Full Name: ${fullName}\nMobile: ${mobile}\nEmail: ${email}\nCity: ${city}\nAddress: ${eventAddress}\nEvent Type: ${eventType}\nDate: ${eventDate}\nTime: ${preferredTime}\nGuests: ${guests}\nIndoor/Outdoor: ${indoorOutdoor}\nVenue: ${venueType}\nTheme: ${theme || 'Not specified'}\nServices: ${selectedServices.join(', ')}\nBudget: ₹${budget.toLocaleString()}\nSpecial Requirements: ${specialRequirements}`
+  );
+
   return (
-    <form className={styles.formContainer}>
+    <form className={styles.formContainer} onSubmit={handleSubmit}>
       {/* Personal Information */}
       <section className={styles.section}>
         <h3 className={styles.sectionTitle}><User size={18} /> Personal Information</h3>
         <div className={styles.grid2}>
           <div className={styles.inputGroup}>
             <label>Full Name <span className={styles.req}>*</span></label>
-            <input type="text" placeholder="Enter your full name" required />
+            <input
+              type="text"
+              placeholder="Enter your full name"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              required
+            />
           </div>
           <div className={styles.inputGroup}>
             <label>Mobile Number <span className={styles.req}>*</span></label>
-            <input type="tel" placeholder="Enter mobile number" required />
+            <input
+              type="tel"
+              placeholder="Enter mobile number"
+              value={mobile}
+              onChange={(e) => setMobile(e.target.value)}
+              required
+            />
           </div>
           <div className={styles.inputGroup}>
             <label>Email Address <span className={styles.req}>*</span></label>
-            <input type="email" placeholder="Enter email address" required />
+            <input
+              type="email"
+              placeholder="Enter email address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
           </div>
           <div className={styles.inputGroup}>
             <label>City <span className={styles.req}>*</span></label>
-            <input type="text" placeholder="Enter your city" required />
+            <input
+              type="text"
+              placeholder="Enter your city"
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+              required
+            />
           </div>
         </div>
         <div className={styles.inputGroup} style={{marginTop: '1rem'}}>
           <label>Event Address <span className={styles.req}>*</span></label>
-          <input type="text" placeholder="Enter complete event address" required />
+          <input
+            type="text"
+            placeholder="Enter complete event address"
+            value={eventAddress}
+            onChange={(e) => setEventAddress(e.target.value)}
+            required
+          />
         </div>
       </section>
 
@@ -83,11 +200,20 @@ export default function BookForm() {
         <div className={styles.grid4}>
           <div className={styles.inputGroup}>
             <label>Event Date <span className={styles.req}>*</span></label>
-            <input type="date" required />
+            <input
+              type="date"
+              value={eventDate}
+              onChange={(e) => setEventDate(e.target.value)}
+              required
+            />
           </div>
           <div className={styles.inputGroup}>
             <label>Preferred Time <span className={styles.req}>*</span></label>
-            <select required>
+            <select
+              value={preferredTime}
+              onChange={(e) => setPreferredTime(e.target.value)}
+              required
+            >
               <option value="">Select time</option>
               <option value="morning">Morning</option>
               <option value="afternoon">Afternoon</option>
@@ -96,11 +222,21 @@ export default function BookForm() {
           </div>
           <div className={styles.inputGroup}>
             <label>Number of Guests <span className={styles.req}>*</span></label>
-            <input type="number" placeholder="Enter number of guests" required />
+            <input
+              type="number"
+              placeholder="Enter number of guests"
+              value={guests}
+              onChange={(e) => setGuests(e.target.value)}
+              required
+            />
           </div>
           <div className={styles.inputGroup}>
             <label>Indoor / Outdoor <span className={styles.req}>*</span></label>
-            <select required>
+            <select
+              value={indoorOutdoor}
+              onChange={(e) => setIndoorOutdoor(e.target.value)}
+              required
+            >
               <option value="">Select option</option>
               <option value="indoor">Indoor</option>
               <option value="outdoor">Outdoor</option>
@@ -113,7 +249,13 @@ export default function BookForm() {
           <div className={styles.radioGroup}>
             {['Home', 'Banquet Hall', 'Hotel', 'Garden', 'Office', 'Other'].map(v => (
               <label key={v} className={styles.radioLabel}>
-                <input type="radio" name="venue" value={v} defaultChecked={v === 'Home'} />
+                <input
+                  type="radio"
+                  name="venue"
+                  value={v}
+                  checked={venueType === v}
+                  onChange={() => setVenueType(v)}
+                />
                 {v}
               </label>
             ))}
@@ -128,7 +270,7 @@ export default function BookForm() {
             <h3 className={styles.sectionTitle}><Info size={18} /> Theme Selection</h3>
             <div className={styles.inputGroup}>
               <label>Select Theme</label>
-              <select>
+              <select value={theme} onChange={(e) => setTheme(e.target.value)}>
                 <option value="">Choose your preferred theme</option>
                 <option value="jungle">Jungle Theme</option>
                 <option value="princess">Princess Theme</option>
@@ -142,7 +284,11 @@ export default function BookForm() {
             <div className={styles.servicesGrid}>
               {services.map(service => (
                 <label key={service} className={styles.checkboxLabel}>
-                  <input type="checkbox" defaultChecked={['Balloon Decoration', 'LED Name Board'].includes(service)} />
+                  <input
+                    type="checkbox"
+                    checked={selectedServices.includes(service)}
+                    onChange={() => toggleService(service)}
+                  />
                   <span className={styles.checkboxText}>{service}</span>
                 </label>
               ))}
@@ -183,6 +329,8 @@ export default function BookForm() {
           className={styles.textarea} 
           placeholder="Write your requirements here..."
           rows="4"
+          value={specialRequirements}
+          onChange={(e) => setSpecialRequirements(e.target.value)}
         ></textarea>
       </section>
 
@@ -215,8 +363,49 @@ export default function BookForm() {
         </div>
       </section>
 
-      <button type="submit" className={styles.submitBtn}>
-        Submit Booking Request →
+      {submitStatus === 'success' && (
+        <div
+          style={{
+            padding: '1rem 1.25rem',
+            marginBottom: '1rem',
+            borderRadius: '10px',
+            backgroundColor: '#f0fdf4',
+            border: '1px solid #86efac',
+            color: '#166534',
+            fontWeight: 600,
+            textAlign: 'center',
+          }}
+        >
+          Thank you! Your booking request has been sent to {RECIPIENT_EMAIL}. We will contact you soon.
+        </div>
+      )}
+
+      {submitStatus === 'error' && (
+        <div
+          style={{
+            padding: '1rem 1.25rem',
+            marginBottom: '1rem',
+            borderRadius: '10px',
+            backgroundColor: '#fef2f2',
+            border: '1px solid #fca5a5',
+            color: '#991b1b',
+            fontWeight: 500,
+            textAlign: 'center',
+          }}
+        >
+          Could not send automatically.{' '}
+          <a
+            href={`mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(`Event Booking Request - ${eventType}`)}&body=${mailtoBody}`}
+            style={{ textDecoration: 'underline', fontWeight: 700, color: '#7f1d1d' }}
+          >
+            Click here to send via your email app
+          </a>
+          .
+        </div>
+      )}
+
+      <button type="submit" className={styles.submitBtn} disabled={isSubmitting}>
+        {isSubmitting ? 'Sending Booking Request...' : 'Submit Booking Request →'}
       </button>
       <p className={styles.submitHelper}>We will contact you soon to confirm your booking</p>
     </form>

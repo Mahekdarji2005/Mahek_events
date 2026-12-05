@@ -105,7 +105,7 @@ const ORBIT_EVENTS = [
     category: 'Bride To Be',
     title: 'Chic Bride-To-Be Suites',
     description: 'Rose-gold shimmer backdrops, foil accents, and celebratory props.',
-    image: '/images/bride to be/01',
+    image: '/images/bride to be/02.jpg',
     accent: '#9333ea',
     bgLight: '#f3e8ff',
     bgGlow: 'rgba(147, 51, 234, 0.22)',
