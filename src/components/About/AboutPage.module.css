@@ -1,0 +1,367 @@
+.page {
+  background: #ffffff;
+}
+
+.hero {
+  background: linear-gradient(135deg, #f0fbfa 0%, #fffbf8 100%);
+  padding: 4.5rem 0 4rem;
+  text-align: center;
+}
+
+.heroInner {
+  max-width: 860px;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  background: rgba(15, 118, 110, 0.08);
+  border: 1px solid rgba(15, 118, 110, 0.2);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  margin-bottom: 1.25rem;
+}
+
+.heroTitle {
+  font-size: 2.75rem;
+  line-height: 1.18;
+  color: #0f172a;
+  margin-bottom: 1rem;
+}
+
+.heroHighlight {
+  color: var(--primary);
+  font-style: italic;
+}
+
+.heroSub {
+  font-size: 1.15rem;
+  color: var(--text-light);
+}
+
+.sectionHeader {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+}
+
+.sectionTag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--secondary);
+  margin-bottom: 0.5rem;
+}
+
+.sectionTitle {
+  font-size: 2.1rem;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+}
+
+.sectionSub {
+  font-size: 1rem;
+  color: var(--text-light);
+}
+
+/* 2. Our Story */
+.storySection {
+  padding: 4.5rem 0;
+  background: #ffffff;
+}
+
+.storyInner {
+  max-width: 900px;
+}
+
+.storyCard {
+  background: #f8fbfa;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  font-size: 1.03rem;
+  line-height: 1.75;
+  color: #334155;
+}
+
+.goalQuote {
+  padding: 1rem 1.35rem;
+  border-left: 4px solid var(--primary);
+  background: #ffffff;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.storySignoff {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.08rem;
+}
+
+/* 3. Our Services */
+.servicesSection {
+  padding: 4.5rem 0;
+  background: #f8fafc;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.serviceCard {
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.serviceCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(15, 118, 110, 0.12);
+}
+
+.serviceImgWrap {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: #e2e8f0;
+}
+
+.serviceImg {
+  object-fit: cover;
+}
+
+.serviceBody {
+  padding: 1.25rem;
+}
+
+.serviceTitle {
+  font-size: 1.15rem;
+  color: #0f172a;
+  margin-bottom: 0.4rem;
+}
+
+.serviceDesc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-light);
+}
+
+/* 4. Why Choose Us */
+.whySection {
+  padding: 4.5rem 0;
+  background: #ffffff;
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.whyCard {
+  background: #f8fbfa;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.75rem 1.4rem;
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.whyCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-light);
+}
+
+.whyIcon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 1rem;
+  border-radius: 14px;
+  background: rgba(15, 118, 110, 0.1);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.whyTitle {
+  font-size: 1.08rem;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+}
+
+.whyDesc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-light);
+}
+
+/* 5. Mission & Vision */
+.missionSection {
+  padding: 4.5rem 0;
+  background: linear-gradient(135deg, #f0fbfa 0%, #fffbf8 100%);
+}
+
+.missionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+}
+
+.missionCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.missionIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(249, 115, 22, 0.12);
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.missionCard h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.missionCard p {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-light);
+  margin-bottom: 1rem;
+}
+
+.missionList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #1e293b;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.missionList li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary);
+}
+
+/* 6. Call to Action */
+.ctaSection {
+  padding: 4.5rem 0;
+  background: #ffffff;
+}
+
+.ctaCard {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  border-radius: 24px;
+  padding: 3.25rem 2rem;
+  text-align: center;
+  color: #ffffff;
+}
+
+.ctaTitle {
+  font-size: 2.25rem;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.ctaDesc {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 620px;
+  margin: 0 auto 1.75rem;
+}
+
+.ctaActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ctaPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 9999px;
+  background: var(--secondary);
+  color: #ffffff;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ctaPrimary:hover {
+  background: var(--secondary-hover);
+  transform: translateY(-2px);
+}
+
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 1.75rem;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+  font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ctaSecondary:hover {
+  background: #ffffff;
+  color: var(--primary);
+}
+
+@media (max-width: 992px) {
+  .servicesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .whyGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .heroTitle {
+    font-size: 2rem;
+  }
+
+  .storyCard {
+    padding: 1.5rem;
+  }
+
+  .servicesGrid,
+  .whyGrid,
+  .missionGrid {
+    grid-template-columns: 1fr;
+  }
+}

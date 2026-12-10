@@ -48,7 +48,7 @@ export default function Hero() {
 
         <nav className={styles.topRightNav} aria-label="Primary">
           <a href="#event-orbit" className={styles.frontNavLink}>Explore</a>
-          <a href="#about" className={styles.frontNavLink}>About us</a>
+          <Link href="/about" className={styles.frontNavLink}>About us</Link>
           <Link href="/book" className={styles.frontNavLink}>Inquery</Link>
           <Link href="/contact" className={styles.frontNavLink}>Reviews</Link>
         </nav>
