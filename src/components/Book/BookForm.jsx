@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './BookForm.module.css';
 import { User, Calendar, UploadCloud, Info, CheckCircle2 } from 'lucide-react';
 
 const RECIPIENT_EMAIL = 'mahekeventsss@gmail.com';
 
-export default function BookForm() {
+export default function BookForm({ onSummaryChange }) {
   const [fullName, setFullName] = useState('');
   const [mobile, setMobile] = useState('');
   const [email, setEmail] = useState('');
@@ -27,6 +27,33 @@ export default function BookForm() {
     themeRef: '',
     invitation: '',
   });
+
+  useEffect(() => {
+    onSummaryChange?.({
+      fullName,
+      mobile,
+      email,
+      city,
+      eventType,
+      eventDate,
+      guests,
+      venueType,
+      selectedServices,
+      budget,
+    });
+  }, [
+    onSummaryChange,
+    fullName,
+    mobile,
+    email,
+    city,
+    eventType,
+    eventDate,
+    guests,
+    venueType,
+    selectedServices,
+    budget,
+  ]);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState('idle'); // 'idle' | 'success' | 'error'

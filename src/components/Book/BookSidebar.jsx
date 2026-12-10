@@ -2,13 +2,27 @@ import styles from './BookSidebar.module.css';
 import { Image as ImageIcon, CheckCircle2, Phone, Mail, MapPin, MessageCircle, CalendarDays, Users, Map, List, Clock, CreditCard } from 'lucide-react';
 import Image from 'next/image';
 
-export default function BookSidebar() {
+export default function BookSidebar({ summary = {} }) {
+  const {
+    fullName = '',
+    mobile = '',
+    city = '',
+    eventType = 'Birthday Decoration',
+    eventDate = '',
+    guests = '',
+    venueType = 'Home',
+    selectedServices = ['Balloon Decoration', 'LED Name Board'],
+    budget = 12000,
+  } = summary;
+
+  const advancePayment = Math.round(budget * 0.3);
+
   const images = [
     "https://images.unsplash.com/photo-1478146896981-b80fe463b330?q=80&w=400&auto=format&fit=crop", // Birthday balloons
     "https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=400&auto=format&fit=crop", // Baby shower decor
     "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?q=80&w=400&auto=format&fit=crop", // Birthday cake/party
     "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=400&auto=format&fit=crop", // Welcome event
-    "https://images.unsplash.com/photo-1533174000253-1d59114b7261?q=80&w=400&auto=format&fit=crop", // Festive setup
+    "/images/02.jpg",
     "https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=400&auto=format&fit=crop"  // Elegant decoration
   ];
 
@@ -33,28 +47,50 @@ export default function BookSidebar() {
       <div className={styles.card}>
         <h3 className={styles.cardTitle}><List size={18} /> Your Booking Summary</h3>
         <div className={styles.summaryList}>
+          {fullName && (
+            <div className={styles.summaryItem}>
+              <span className={styles.summaryLabel}>Customer</span>
+              <span className={styles.summaryValue}>{fullName}</span>
+            </div>
+          )}
+          {mobile && (
+            <div className={styles.summaryItem}>
+              <span className={styles.summaryLabel}><Phone size={14} /> Mobile</span>
+              <span className={styles.summaryValue}>{mobile}</span>
+            </div>
+          )}
+          {city && (
+            <div className={styles.summaryItem}>
+              <span className={styles.summaryLabel}><MapPin size={14} /> City</span>
+              <span className={styles.summaryValue}>{city}</span>
+            </div>
+          )}
           <div className={styles.summaryItem}>
             <span className={styles.summaryLabel}><CalendarDays size={14} /> Event Type</span>
-            <span className={styles.summaryValue}>Birthday Decoration</span>
+            <span className={styles.summaryValue}>{eventType}</span>
           </div>
           <div className={styles.summaryItem}>
             <span className={styles.summaryLabel}><Clock size={14} /> Event Date</span>
-            <span className={styles.summaryValue}>15 August 2026</span>
+            <span className={styles.summaryValue}>{eventDate || 'Not selected'}</span>
           </div>
           <div className={styles.summaryItem}>
             <span className={styles.summaryLabel}><Users size={14} /> Guests</span>
-            <span className={styles.summaryValue}>50 People</span>
+            <span className={styles.summaryValue}>{guests ? `${guests} People` : 'Not specified'}</span>
           </div>
           <div className={styles.summaryItem}>
             <span className={styles.summaryLabel}><Map size={14} /> Venue Type</span>
-            <span className={styles.summaryValue}>Home</span>
+            <span className={styles.summaryValue}>{venueType}</span>
           </div>
           <div className={styles.summaryItem}>
             <span className={styles.summaryLabel}><List size={14} /> Selected Services</span>
             <div className={styles.servicesList}>
-              <span><CheckCircle2 size={12} color="#9c27b0" /> Balloon Decoration</span>
-              <span><CheckCircle2 size={12} color="#9c27b0" /> LED Name Board</span>
-              <span><CheckCircle2 size={12} color="#9c27b0" /> Welcome Entry</span>
+              {selectedServices.length > 0 ? (
+                selectedServices.map((service) => (
+                  <span key={service}><CheckCircle2 size={12} color="#9c27b0" /> {service}</span>
+                ))
+              ) : (
+                <span>None selected</span>
+              )}
             </div>
           </div>
         </div>
@@ -62,11 +98,11 @@ export default function BookSidebar() {
         <div className={styles.priceBreakdown}>
           <div className={styles.priceItem}>
             <span>Estimated Budget</span>
-            <strong>₹10,000</strong>
+            <strong>₹{Number(budget).toLocaleString('en-IN')}</strong>
           </div>
           <div className={styles.priceItem}>
             <span>Advance Payment (30%)</span>
-            <strong>₹3,000</strong>
+            <strong>₹{advancePayment.toLocaleString('en-IN')}</strong>
           </div>
           <div className={styles.priceItem}>
             <span>Remaining Amount</span>
