@@ -227,7 +227,7 @@ export default function BalloonDecorationPage() {
                   Book Express Balloon Setup <ArrowRight size={18} />
                 </button>
               </Link>
-              <a href="https://wa.me/918981669666" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/919316049623" target="_blank" rel="noopener noreferrer">
                 <button className={styles.whatsappBtn}>
                   WhatsApp Quick Booking
                 </button>

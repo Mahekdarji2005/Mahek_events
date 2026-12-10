@@ -7,105 +7,112 @@ import { useState, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import styles from './Header.module.css';
 
-const subCategories = [
-  { name: 'Balloon Decor', img: 'https://cdn.7eventzz.com/47/1768553827962.webp' },
-  { name: 'Canopy Decor', img: 'https://cdn.7eventzz.com/47/1768479778615.webp' },
-  { name: 'Car Boot Decor', img: 'https://cdn.7eventzz.com/47/1768479778694.webp' },
-  { name: 'Kids Special', img: 'https://cdn.7eventzz.com/47/1768479939616.webp' },
-  { name: 'Premium Decor', img: 'https://cdn.7eventzz.com/47/1768553827855.webp' },
-  { name: 'Room Decor', img: 'https://cdn.7eventzz.com/47/1768479939905.webp' },
-];
-
-const balloonDropdownItems = [
-  {
-    id: 1,
-    title: 'Fairy Light with Photos Birthday Decoration',
-    tag: '27% OFF',
-    price: '₹2,199',
-    originalPrice: '₹2,999',
-    rating: '5.0',
-    reviews: '490',
-    imageUrl: 'https://cdn.7eventzz.com/images/11/9114f56b-84ee-4eb6-8957-4044aa529639.webp',
-    href: '#birthday-decoration'
+const categoryDropdowns = {
+  "Balloon Decoration": {
+    title: "Birthday & Balloon Decorations",
+    subtitle: "Same-Day Balloon Setup by Professional Decorators",
+    priceStart: "Starts ₹1,499",
+    viewAllHref: "/balloon-decoration",
+    viewAllLabel: "View Full Balloon Decor Page",
+    items: [
+      { id: 1, title: "Gold & Cream Neon Birthday Backdrop", price: "₹2,499", imageUrl: "/images/02.jpg", href: "/book" },
+      { id: 2, title: "Black & Gold Bow Birthday Setup", price: "₹1,999", imageUrl: "/images/03.jpg", href: "/book" },
+      { id: 3, title: "Royal Blue & Gold Birthday Arch", price: "₹2,399", imageUrl: "/images/04.jpg", href: "/book" },
+      { id: 4, title: "Pastel & Fairy Light Birthday Table", price: "₹2,799", imageUrl: "/images/15.jpg", href: "/book" },
+    ],
   },
-  {
-    id: 2,
-    title: 'Simple and Elegant Birthday Decoration at Home',
-    tag: '20% OFF',
-    price: '₹2,399',
-    originalPrice: '₹2,999',
-    rating: '4.9',
-    reviews: '486',
-    imageUrl: 'https://cdn.7eventzz.com/images/11/9fdde935-b03e-4f72-a1f5-4c34d9cccec1.webp',
-    href: '#birthday-decoration'
+  "Anniversary Decoration": {
+    title: "Anniversary Decorations",
+    subtitle: "Romantic & Elegant Setups for Your Special Milestone",
+    priceStart: "Starts ₹1,999",
+    viewAllHref: "/book",
+    viewAllLabel: "Book Anniversary Setup",
+    items: [
+      { id: 1, title: "Candlelight & Rose Cake Celebration", price: "₹2,199", imageUrl: "/images/03.jpg", href: "/book" },
+      { id: 2, title: "Garden Floral & Chandelier Setup", price: "₹4,999", imageUrl: "/images/service2.png", href: "/book" },
+      { id: 3, title: "Golden Champagne Balloon Backdrop", price: "₹2,499", imageUrl: "/images/02.jpg", href: "/book" },
+      { id: 4, title: "Lush Greenery & Gold Milestone Arch", price: "₹2,999", imageUrl: "/images/02.webp", href: "/book" },
+    ],
   },
-  {
-    id: 3,
-    title: 'Blue Silver Theme Birthday Decoration at Home',
-    tag: '14% OFF',
-    price: '₹2,399',
-    originalPrice: '₹2,799',
-    rating: '4.9',
-    reviews: '483',
-    imageUrl: 'https://cdn.7eventzz.com/images/11/688482a1-1539-40de-ae22-a51461bdb68f.webp',
-    href: '#birthday-decoration'
+  "Baby Shower": {
+    title: "Baby Shower Decorations",
+    subtitle: "Dreamy Pastel Arches & Adorable Theme Props",
+    priceStart: "Starts ₹2,499",
+    viewAllHref: "/book",
+    viewAllLabel: "Book Baby Shower Decor",
+    items: [
+      { id: 1, title: "Pastel Pink & Teddy Baby Shower", price: "₹3,499", imageUrl: "/images/09.jpg", href: "/book" },
+      { id: 2, title: "Floral Arch & Pedestal Stage", price: "₹3,999", imageUrl: "/images/01.jpg", href: "/book" },
+      { id: 3, title: "Lavender & Peach Balloon Backdrop", price: "₹2,699", imageUrl: "/images/13.jpg", href: "/book" },
+      { id: 4, title: "Pink Tinsel & Balloon Arch", price: "₹2,499", imageUrl: "/images/14.jpg", href: "/book" },
+    ],
   },
-  {
-    id: 4,
-    title: 'Minimalist Birthday Decoration with Pastel Balloons',
-    tag: '18% OFF',
-    price: '₹2,299',
-    originalPrice: '₹2,799',
-    rating: '4.9',
-    reviews: '482',
-    imageUrl: 'https://cdn.7eventzz.com/11/minimalist-birthday-decoration-with-pastel-balloons-1785226558326-878167.webp',
-    href: '#birthday-decoration'
+  "Baby Welcome": {
+    title: "Baby Welcome Decorations",
+    subtitle: "Traditional Petal Rangoli & Warm Home Welcome Setups",
+    priceStart: "Starts ₹1,999",
+    viewAllHref: "/book",
+    viewAllLabel: "Book Baby Welcome",
+    items: [
+      { id: 1, title: "Marigold & Rose Petal Welcome Hallway", price: "₹2,999", imageUrl: "/images/10.jpg", href: "/book" },
+      { id: 2, title: "It's a Girl Floral & Door Ribbon", price: "₹2,799", imageUrl: "/images/11.jpg", href: "/book" },
+      { id: 3, title: "Living Room Welcome Girl Balloons", price: "₹1,999", imageUrl: "/images/12.jpg", href: "/book" },
+      { id: 4, title: "Grand Floral Petals Entryway", price: "₹3,499", imageUrl: "/images/16.jpg", href: "/book" },
+    ],
   },
-  {
-    id: 5,
-    title: 'Simple Hall Decoration for Birthday',
-    tag: '20% OFF',
-    price: '₹1,999',
-    originalPrice: '₹2,499',
-    rating: '4.9',
-    reviews: '481',
-    imageUrl: 'https://cdn.7eventzz.com/11/simple-hall-decoration-for-birthday-1785561801853-817008.webp',
-    href: '#birthday-decoration'
+  "Kids Special": {
+    title: "Kids Special Decorations",
+    subtitle: "Playful Themes & First Birthday Celebrations",
+    priceStart: "Starts ₹2,199",
+    viewAllHref: "/book",
+    viewAllLabel: "Book Kids Party",
+    items: [
+      { id: 1, title: "1st Birthday Pastel Balloon & Cake", price: "₹3,299", imageUrl: "/images/15.jpg", href: "/book" },
+      { id: 2, title: "Pastel Fairy Light Kids Setup", price: "₹2,999", imageUrl: "/images/service1.png", href: "/book" },
+      { id: 3, title: "Royal Blue & Gold Kids Arch", price: "₹2,399", imageUrl: "/images/04.jpg", href: "/book" },
+      { id: 4, title: "Golden Neon Kids Celebration", price: "₹2,499", imageUrl: "/images/02.jpg", href: "/book" },
+    ],
   },
-  {
-    id: 6,
-    title: 'Birthday Surprise Room Decoration',
-    tag: '15% OFF',
-    price: '₹2,199',
-    originalPrice: '₹2,599',
-    rating: '4.9',
-    reviews: '481',
-    imageUrl: 'https://cdn.7eventzz.com/11/birthday-surprise-room-decoration-1785561985308-288898.webp',
-    href: '#birthday-decoration'
+  "Other Decorations": {
+    title: "Bride To Be & Special Events",
+    subtitle: "Bachelorette, Shimmer Backdrops & Custom Themes",
+    priceStart: "Starts ₹1,999",
+    viewAllHref: "/book",
+    viewAllLabel: "Book Custom Theme",
+    items: [
+      { id: 1, title: "Rose Gold Bride To Be Backdrop", price: "₹2,499", imageUrl: "/images/bride to be/02.jpg", href: "/book" },
+      { id: 2, title: "Floral Stage & Cake Pedestals", price: "₹3,999", imageUrl: "/images/01.jpg", href: "/book" },
+      { id: 3, title: "Greenery & Gold Milestone Setup", price: "₹2,999", imageUrl: "/images/02.webp", href: "/book" },
+      { id: 4, title: "Black & Gold Party Table", price: "₹1,999", imageUrl: "/images/03.jpg", href: "/book" },
+    ],
   },
-  {
-    id: 7,
-    title: 'Car Boot Birthday Surprise Decoration',
-    tag: '11% OFF',
-    price: '₹1,599',
-    originalPrice: '₹1,799',
-    rating: '4.9',
-    reviews: '480',
-    imageUrl: 'https://cdn.7eventzz.com/images/11/9ae87ec8-48d8-45d3-b7a5-c0141875f739.webp',
-    href: '#birthday-decoration'
+  "Wedding": {
+    title: "Wedding & Engagement Decorations",
+    subtitle: "Grand Floral Mandaps, Aisles & Luxury Drapes",
+    priceStart: "Starts ₹9,999",
+    viewAllHref: "/book",
+    viewAllLabel: "Book Wedding Decor",
+    items: [
+      { id: 1, title: "Outdoor Floral Mandap & Chandeliers", price: "₹19,999", imageUrl: "/images/service2.png", href: "/book" },
+      { id: 2, title: "Traditional Floral Petal Pathway", price: "₹5,999", imageUrl: "/images/16.jpg", href: "/book" },
+      { id: 3, title: "Pastel Floral Stage Backdrop", price: "₹8,999", imageUrl: "/images/01.jpg", href: "/book" },
+      { id: 4, title: "Gold & Cream Reception Arch", price: "₹7,499", imageUrl: "/images/02.jpg", href: "/book" },
+    ],
   },
-  {
-    id: 8,
-    title: 'Simple Happy Birthday Room Decoration',
-    tag: '🔥 Trending',
-    price: '₹1,749',
-    originalPrice: '₹1,999',
-    rating: '5.0',
-    reviews: '480',
-    imageUrl: 'https://cdn.7eventzz.com/11/simple-happy-birthday-room-decoration-1785562177951-711650.webp',
-    href: '#birthday-decoration'
-  }
-];
+  "Candle Light Dinner": {
+    title: "Candle Light Dinner Setups",
+    subtitle: "Intimate Romantic Tables, Candles & Floral Accents",
+    priceStart: "Starts ₹1,999",
+    viewAllHref: "/book",
+    viewAllLabel: "Book Candlelight Setup",
+    items: [
+      { id: 1, title: "Intimate Candlelight & Rose Cake", price: "₹2,199", imageUrl: "/images/03.jpg", href: "/book" },
+      { id: 2, title: "Outdoor Chandelier & Candle Aisle", price: "₹5,999", imageUrl: "/images/service2.png", href: "/book" },
+      { id: 3, title: "Warm Gold & Greenery Dinner", price: "₹2,999", imageUrl: "/images/02.webp", href: "/book" },
+      { id: 4, title: "Warm Neon & Balloon Evening", price: "₹2,499", imageUrl: "/images/02.jpg", href: "/book" },
+    ],
+  },
+};
 
 export default function Header() {
   const pathname = usePathname();
@@ -121,11 +128,7 @@ export default function Header() {
 
   const handleMouseEnter = (cat) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    if (cat === "Balloon Decoration") {
-      setActiveDropdown("Balloon Decoration");
-    } else {
-      setActiveDropdown(null);
-    }
+    setActiveDropdown(categoryDropdowns[cat] ? cat : null);
   };
 
   const handleMouseLeave = () => {
@@ -219,8 +222,8 @@ export default function Header() {
           </ul>
         </div>
 
-        {/* Balloon Decoration Dropdown Menu */}
-        {activeDropdown === "Balloon Decoration" && (
+        {/* Category Dropdown Menu */}
+        {activeDropdown && categoryDropdowns[activeDropdown] && (
           <div 
             className={styles.dropdownMenu}
             onMouseEnter={() => {
@@ -232,31 +235,19 @@ export default function Header() {
               <div>
                 <div className={styles.dropdownTitleGroup}>
                   <Sparkles size={18} color="#7c3aed" />
-                  <h3 className={styles.dropdownTitle}>Birthday Balloon Decorations</h3>
-                  <span className={styles.priceStartBadge}>Starts ₹1,499</span>
+                  <h3 className={styles.dropdownTitle}>{categoryDropdowns[activeDropdown].title}</h3>
+                  <span className={styles.priceStartBadge}>{categoryDropdowns[activeDropdown].priceStart}</span>
                 </div>
-                <p className={styles.dropdownSubtitle}>Same-Day Birthday Balloon Setup by Professional Decorators</p>
+                <p className={styles.dropdownSubtitle}>{categoryDropdowns[activeDropdown].subtitle}</p>
               </div>
-              <Link href="/balloon-decoration" className={styles.dropdownViewAll} onClick={() => setActiveDropdown(null)}>
-                View Full Balloon Decor Page <ArrowRight size={16} />
+              <Link href={categoryDropdowns[activeDropdown].viewAllHref} className={styles.dropdownViewAll} onClick={() => setActiveDropdown(null)}>
+                {categoryDropdowns[activeDropdown].viewAllLabel} <ArrowRight size={16} />
               </Link>
-            </div>
-
-            {/* Quick Subcategory Pills */}
-            <div className={styles.subCategoryPills}>
-              {subCategories.map((sub, idx) => (
-                <div key={idx} className={styles.subCategoryPill}>
-                  <div className={styles.pillImgWrapper}>
-                    <Image src={sub.img} alt={sub.name} fill className={styles.pillImg} sizes="30px" />
-                  </div>
-                  <span>{sub.name}</span>
-                </div>
-              ))}
             </div>
 
             {/* Products Grid */}
             <div className={styles.dropdownGrid}>
-              {balloonDropdownItems.map((item) => (
+              {categoryDropdowns[activeDropdown].items.map((item) => (
                 <Link 
                   key={item.id} 
                   href={item.href} 
@@ -268,24 +259,15 @@ export default function Header() {
                       src={item.imageUrl} 
                       alt={item.title} 
                       fill 
-                      sizes="(max-width: 768px) 50vw, 180px"
+                      sizes="(max-width: 768px) 50vw, 220px"
                       className={styles.cardImage} 
                     />
-                    <span className={styles.cardBadge}>{item.tag}</span>
                   </div>
                   <div className={styles.cardContent}>
                     <h4 className={styles.cardTitle}>{item.title}</h4>
-                    
-                    <div className={styles.ratingRow}>
-                      <Star size={11} fill="#16a34a" color="#16a34a" />
-                      <span className={styles.ratingText}>{item.rating}</span>
-                      <span className={styles.reviewsText}>({item.reviews})</span>
-                    </div>
-
                     <div className={styles.cardFooter}>
                       <div className={styles.priceContainer}>
                         <span className={styles.cardPrice}>{item.price}</span>
-                        <span className={styles.originalPrice}>{item.originalPrice}</span>
                       </div>
                       <span className={styles.cardAction}>Book &rarr;</span>
                     </div>
@@ -297,7 +279,7 @@ export default function Header() {
             <div className={styles.dropdownFooterBanner}>
               <div className={styles.bannerText}>
                 <Clock size={16} color="#7c3aed" />
-                <span><strong>⚡ Setup in 2 Hours:</strong> 50,000+ Verified Balloon Decorations Completed Across India!</span>
+                <span><strong>⚡ Setup in 2 Hours:</strong> Verified Decorations by Mahek Events!</span>
               </div>
               <Link href="/book" onClick={() => setActiveDropdown(null)}>
                 <button className={styles.bannerBtn}>Book Same-Day Setup</button>
