@@ -1,7 +1,7 @@
-import nodemailer from 'nodemailer';
+import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
 
-const FALLBACK_RECIPIENT = 'mahekeventsss@gmail.com';
+const RECIPIENT_EMAIL = 'mahekeventsss@gmail.com';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -39,23 +39,16 @@ export async function POST(request) {
       );
     }
 
-    const smtpUser = process.env.SMTP_USER || FALLBACK_RECIPIENT;
-    const smtpPass = process.env.SMTP_PASS;
-
-    if (!smtpPass) {
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
       return NextResponse.json(
-        { success: false, error: 'SMTP_PASS environment variable is not configured.' },
+        { success: false, error: 'RESEND_API_KEY environment variable is not configured.' },
         { status: 500 }
       );
     }
 
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
-    });
+    const resend = new Resend(apiKey);
+    const fromEmail = process.env.RESEND_FROM_EMAIL || 'Mahek Events <onboarding@resend.dev>';
 
     const servicesText = Array.isArray(selectedServices) && selectedServices.length
       ? selectedServices.join(', ')
@@ -91,9 +84,9 @@ export async function POST(request) {
 
     const textBody = rows.map(([label, value]) => `${label}: ${value}`).join('\n');
 
-    await transporter.sendMail({
-      from: `"Mahek Events Website" <${smtpUser}>`,
-      to: FALLBACK_RECIPIENT,
+    const { error } = await resend.emails.send({
+      from: fromEmail,
+      to: [RECIPIENT_EMAIL],
       replyTo: email,
       subject: `New Event Booking Request: ${eventType} - ${fullName}`,
       text: textBody,
@@ -107,11 +100,19 @@ export async function POST(request) {
       `,
     });
 
+    if (error) {
+      console.error('Resend booking email error:', error);
+      return NextResponse.json(
+        { success: false, error: error.message || 'Failed to send booking email.' },
+        { status: 500 }
+      );
+    }
+
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Booking email error:', error);
     return NextResponse.json(
-      { success: false, error: 'Failed to send booking email.' },
+      { success: false, error: error?.message || 'Failed to send booking email.' },
       { status: 500 }
     );
   }
