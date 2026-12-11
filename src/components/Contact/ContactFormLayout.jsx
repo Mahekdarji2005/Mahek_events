@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from 'react';
 import { Phone, MessageCircle, Mail, Clock, MapPin, Send } from 'lucide-react';
 import styles from './ContactFormLayout.module.css';
 
@@ -35,9 +36,53 @@ export default function ContactFormLayout() {
     { icon: <MapPin size={20} className={styles.iconMap} />, title: "FIND US", detail: "Mahek_events" },
   ];
 
-  const handleSubmit = (e) => {
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState(''); // Honeypot field
+  const [status, setStatus] = useState('idle'); // 'idle' | 'loading' | 'success' | 'error'
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Form submitted");
+    if (status === 'loading') return;
+
+    setStatus('loading');
+    setErrorMessage('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          phone,
+          email,
+          subject,
+          message,
+          website,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.error || 'Failed to send your message. Please try again.');
+      }
+
+      setStatus('success');
+      setName('');
+      setPhone('');
+      setEmail('');
+      setSubject('');
+      setMessage('');
+      setWebsite('');
+    } catch (err) {
+      setErrorMessage(err?.message || 'Failed to send your message. Please try again.');
+      setStatus('error');
+    }
   };
 
   return (
@@ -76,35 +121,114 @@ export default function ContactFormLayout() {
         </div>
 
         <form onSubmit={handleSubmit} className={styles.form}>
+          {/* Honeypot field for spam protection */}
+          <input
+            type="text"
+            name="website"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+          />
+
           <div className={styles.formRow}>
             <div className={styles.inputGroup}>
               <span className={styles.inputIcon}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg></span>
-              <input type="text" placeholder="Your name *" required />
+              <input
+                type="text"
+                placeholder="Your name *"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={100}
+                required
+              />
             </div>
             <div className={styles.inputGroup}>
               <span className={styles.inputIcon}><Phone size={16} /></span>
-              <input type="tel" placeholder="Phone" />
+              <input
+                type="tel"
+                placeholder="Phone"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                maxLength={30}
+              />
             </div>
           </div>
 
           <div className={styles.inputGroup}>
             <span className={styles.inputIcon}><Mail size={16} /></span>
-            <input type="email" placeholder="Email" />
+            <input
+              type="email"
+              placeholder="Email *"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              maxLength={160}
+              required
+            />
           </div>
 
           <div className={styles.inputGroup}>
             <span className={styles.inputIcon}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg></span>
-            <input type="text" placeholder="Subject (optional)" />
+            <input
+              type="text"
+              placeholder="Subject (optional)"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              maxLength={150}
+            />
           </div>
 
           <div className={styles.inputGroup} style={{ alignItems: 'flex-start' }}>
             <span className={styles.inputIcon} style={{ marginTop: '12px' }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /></svg></span>
-            <textarea placeholder="How can we help? *" rows="5" required></textarea>
+            <textarea
+              placeholder="How can we help? *"
+              rows="5"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              maxLength={3000}
+              required
+            ></textarea>
           </div>
 
-          <button type="submit" className={styles.submitBtn}>
+          {status === 'success' && (
+            <div
+              role="status"
+              style={{
+                padding: '0.85rem 1rem',
+                borderRadius: '8px',
+                backgroundColor: '#f0fdf4',
+                border: '1px solid #86efac',
+                color: '#166534',
+                fontSize: '0.9rem',
+                fontWeight: 600,
+              }}
+            >
+              Your message has been sent successfully. I&apos;ll get back to you soon.
+            </div>
+          )}
+
+          {status === 'error' && (
+            <div
+              role="alert"
+              style={{
+                padding: '0.85rem 1rem',
+                borderRadius: '8px',
+                backgroundColor: '#fef2f2',
+                border: '1px solid #fca5a5',
+                color: '#991b1b',
+                fontSize: '0.9rem',
+                fontWeight: 500,
+              }}
+            >
+              {errorMessage}
+            </div>
+          )}
+
+          <button type="submit" className={styles.submitBtn} disabled={status === 'loading'}>
             <Send size={18} style={{ marginRight: '8px' }} />
-            Send Message
+            {status === 'loading' ? 'Sending...' : 'Send Message'}
           </button>
           <p className={styles.formFooterText}>
             We typically reply within a few hours - Your details are kept private.
