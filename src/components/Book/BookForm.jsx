@@ -151,7 +151,7 @@ export default function BookForm({ onSummaryChange }) {
   );
 
   return (
-    <form className={styles.formContainer} onSubmit={handleSubmit}>
+    <form id="booking-form" className={styles.formContainer} onSubmit={handleSubmit}>
       {/* Personal Information */}
       <section className={styles.section}>
         <h3 className={styles.sectionTitle}><User size={18} /> Personal Information</h3>

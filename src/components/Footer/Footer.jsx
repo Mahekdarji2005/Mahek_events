@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import styles from './Footer.module.css';
 
@@ -8,11 +9,13 @@ export default function Footer() {
       <div className={`container ${styles.footerContent}`}>
         <div className={styles.brandColumn}>
           <Link href="/" className={styles.logoBox}>
-            <div className={styles.logoText}>
-              <span className={styles.brandName}>Mahek</span>
-              <span className={styles.brandSub}>EVENTS</span>
-            </div>
-            <div className={styles.tagline}>We Decorate. You Celebrate.</div>
+            <Image
+              src="/images/mahek-logo.png"
+              alt="Mahek Events"
+              width={140}
+              height={140}
+              className={styles.footerLogoImg}
+            />
           </Link>
           <p className={styles.description}>
             Elevating your special moments with premium, bespoke decorations across Halol, Vadodara, and Ahemdabad. We bring your dream celebrations to life.

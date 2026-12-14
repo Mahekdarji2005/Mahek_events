@@ -214,9 +214,6 @@ export default function Header() {
                 ) : (
                   <span>{cat}</span>
                 )}
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{marginLeft: '4px', opacity: 0.5}}>
-                  <path d="m6 9 6 6 6-6"/>
-                </svg>
               </li>
             ))}
           </ul>
@@ -234,7 +231,7 @@ export default function Header() {
             <div className={styles.dropdownHeader}>
               <div>
                 <div className={styles.dropdownTitleGroup}>
-                  <Sparkles size={18} color="#7c3aed" />
+                  <Sparkles size={18} color="#0f766e" />
                   <h3 className={styles.dropdownTitle}>{categoryDropdowns[activeDropdown].title}</h3>
                   <span className={styles.priceStartBadge}>{categoryDropdowns[activeDropdown].priceStart}</span>
                 </div>
@@ -278,7 +275,7 @@ export default function Header() {
 
             <div className={styles.dropdownFooterBanner}>
               <div className={styles.bannerText}>
-                <Clock size={16} color="#7c3aed" />
+                <Clock size={16} color="#0f766e" />
                 <span><strong>⚡ Setup in 2 Hours:</strong> Verified Decorations by Mahek Events!</span>
               </div>
               <Link href="/book" onClick={() => setActiveDropdown(null)}>

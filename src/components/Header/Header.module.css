@@ -224,14 +224,12 @@
 
 .categoryNav {
   position: relative;
-  margin: 0.5rem auto 0;
-  max-width: 1220px;
-  width: calc(100% - 2rem);
-  border-radius: 9999px;
-  background-color: white;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-  padding: 0.75rem 0;
+  margin: 0.75rem 0 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 0.75rem 1.5rem;
   z-index: 40;
 }
 

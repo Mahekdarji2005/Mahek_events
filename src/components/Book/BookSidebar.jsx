@@ -1,3 +1,5 @@
+"use client";
+
 import styles from './BookSidebar.module.css';
 import { Image as ImageIcon, CheckCircle2, Phone, Mail, MapPin, MessageCircle, CalendarDays, Users, Map, List, Clock, CreditCard } from 'lucide-react';
 import Image from 'next/image';
@@ -18,13 +20,39 @@ export default function BookSidebar({ summary = {} }) {
   const advancePayment = Math.round(budget * 0.3);
 
   const images = [
-    "https://images.unsplash.com/photo-1478146896981-b80fe463b330?q=80&w=400&auto=format&fit=crop", // Birthday balloons
-    "https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=400&auto=format&fit=crop", // Baby shower decor
-    "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?q=80&w=400&auto=format&fit=crop", // Birthday cake/party
-    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=400&auto=format&fit=crop", // Welcome event
+    "/images/service2.png",
     "/images/02.jpg",
-    "https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=400&auto=format&fit=crop"  // Elegant decoration
+    "/images/09.jpg",
+    "/images/10.jpg",
+    "/images/bride to be/02.jpg",
+    "/images/03.jpg",
   ];
+
+  const handleBookNow = () => {
+    const form = document.getElementById('booking-form');
+    if (form) {
+      form.requestSubmit();
+    }
+  };
+
+  const handleGetQuotation = () => {
+    const lines = [
+      'Hello Mahek Events! I would like a free quotation:',
+      fullName ? `Name: ${fullName}` : null,
+      mobile ? `Mobile: ${mobile}` : null,
+      city ? `City: ${city}` : null,
+      `Event Type: ${eventType}`,
+      `Event Date: ${eventDate || 'Not selected'}`,
+      `Guests: ${guests || 'Not specified'}`,
+      `Venue Type: ${venueType}`,
+      `Services: ${selectedServices.length ? selectedServices.join(', ') : 'None'}`,
+      `Estimated Budget: ₹${Number(budget).toLocaleString('en-IN')}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    window.open(`https://wa.me/919316049623?text=${encodeURIComponent(lines)}`, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <div className={styles.sidebar}>
@@ -110,32 +138,52 @@ export default function BookSidebar({ summary = {} }) {
           </div>
         </div>
 
-        <button className={styles.bookNowBtn}>
+        <button type="button" onClick={handleBookNow} className={styles.bookNowBtn}>
           <CreditCard size={18} /> Book Now
         </button>
-        <button className={styles.quoteBtn}>
+        <button type="button" onClick={handleGetQuotation} className={styles.quoteBtn}>
           <List size={18} /> Get Free Quotation
         </button>
       </div>
 
       {/* Badges */}
       <div className={styles.badgesWrap}>
-        <div className={styles.badge}>
+        <button
+          type="button"
+          className={styles.badge}
+          style={{ cursor: 'pointer', width: '100%' }}
+          onClick={() => window.location.assign('/about')}
+        >
           <span className={styles.badgeIcon}>🤝</span>
           <span className={styles.badgeText}>100+ Happy Clients</span>
-        </div>
-        <div className={styles.badge}>
+        </button>
+        <button
+          type="button"
+          className={styles.badge}
+          style={{ cursor: 'pointer', width: '100%' }}
+          onClick={() => document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+        >
           <span className={styles.badgeIcon}>✨</span>
           <span className={styles.badgeText}>Customized Decoration</span>
-        </div>
-        <div className={styles.badge}>
+        </button>
+        <button
+          type="button"
+          className={styles.badge}
+          style={{ cursor: 'pointer', width: '100%' }}
+          onClick={() => window.location.assign('/balloon-decoration')}
+        >
           <span className={styles.badgeIcon}>💰</span>
           <span className={styles.badgeText}>Affordable Packages</span>
-        </div>
-        <div className={styles.badge}>
+        </button>
+        <button
+          type="button"
+          className={styles.badge}
+          style={{ cursor: 'pointer', width: '100%' }}
+          onClick={() => document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+        >
           <span className={styles.badgeIcon}>⏱️</span>
           <span className={styles.badgeText}>On-Time Setup</span>
-        </div>
+        </button>
       </div>
 
       {/* Need Help */}
