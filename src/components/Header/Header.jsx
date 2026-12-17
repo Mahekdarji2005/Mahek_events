@@ -18,7 +18,7 @@ const categoryDropdowns = {
       { id: 1, title: "Gold & Cream Neon Birthday Backdrop", price: "₹2,499", imageUrl: "/images/02.jpg", href: "/book" },
       { id: 2, title: "Black & Gold Bow Birthday Setup", price: "₹1,999", imageUrl: "/images/03.jpg", href: "/book" },
       { id: 3, title: "Royal Blue & Gold Birthday Arch", price: "₹2,399", imageUrl: "/images/04.jpg", href: "/book" },
-      { id: 4, title: "Pastel & Fairy Light Birthday Table", price: "₹2,799", imageUrl: "/images/15.jpg", href: "/book" },
+      { id: 4, title: "Rose Gold & Pink Neon Birthday Arch", price: "₹2,899", imageUrl: "/images/19.jpg", href: "/book" },
     ],
   },
   "Anniversary Decoration": {
@@ -42,8 +42,8 @@ const categoryDropdowns = {
     viewAllLabel: "Book Baby Shower Decor",
     items: [
       { id: 1, title: "Pastel Pink & Teddy Baby Shower", price: "₹3,499", imageUrl: "/images/09.jpg", href: "/book" },
-      { id: 2, title: "Floral Arch & Pedestal Stage", price: "₹3,999", imageUrl: "/images/01.jpg", href: "/book" },
-      { id: 3, title: "Lavender & Peach Balloon Backdrop", price: "₹2,699", imageUrl: "/images/13.jpg", href: "/book" },
+      { id: 2, title: "We Can Bearly Wait Blue & Gold Arch", price: "₹3,199", imageUrl: "/images/20.jpg", href: "/book" },
+      { id: 3, title: "Seemant Sanskar Lavender & Pink Arch", price: "₹3,999", imageUrl: "/images/24.jpg", href: "/book" },
       { id: 4, title: "Pink Tinsel & Balloon Arch", price: "₹2,499", imageUrl: "/images/14.jpg", href: "/book" },
     ],
   },
@@ -68,7 +68,7 @@ const categoryDropdowns = {
     viewAllLabel: "Book Kids Party",
     items: [
       { id: 1, title: "1st Birthday Pastel Balloon & Cake", price: "₹3,299", imageUrl: "/images/15.jpg", href: "/book" },
-      { id: 2, title: "Pastel Fairy Light Kids Setup", price: "₹2,999", imageUrl: "/images/service1.png", href: "/book" },
+      { id: 2, title: "Rose Gold & Pink Neon 5th Birthday", price: "₹2,899", imageUrl: "/images/19.jpg", href: "/book" },
       { id: 3, title: "Royal Blue & Gold Kids Arch", price: "₹2,399", imageUrl: "/images/04.jpg", href: "/book" },
       { id: 4, title: "Golden Neon Kids Celebration", price: "₹2,499", imageUrl: "/images/02.jpg", href: "/book" },
     ],
@@ -81,7 +81,7 @@ const categoryDropdowns = {
     viewAllLabel: "Book Custom Theme",
     items: [
       { id: 1, title: "Rose Gold Bride To Be Backdrop", price: "₹2,499", imageUrl: "/images/bride to be/02.jpg", href: "/book" },
-      { id: 2, title: "Floral Stage & Cake Pedestals", price: "₹3,999", imageUrl: "/images/01.jpg", href: "/book" },
+      { id: 2, title: "Traditional Sage & Gold Mundan Arch", price: "₹3,499", imageUrl: "/images/22.jpg", href: "/book" },
       { id: 3, title: "Greenery & Gold Milestone Setup", price: "₹2,999", imageUrl: "/images/02.webp", href: "/book" },
       { id: 4, title: "Black & Gold Party Table", price: "₹1,999", imageUrl: "/images/03.jpg", href: "/book" },
     ],

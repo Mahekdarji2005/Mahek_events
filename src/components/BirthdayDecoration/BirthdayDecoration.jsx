@@ -51,6 +51,30 @@ const birthdayDecorations = [
     title: 'Grand Outdoor Floral Wedding Mandap',
     price: '₹19,999',
     imageUrl: '/images/service2.png',
+  },
+  {
+    id: 9,
+    title: 'Rose Gold & Pink Neon 5th Birthday Arch',
+    price: '₹2,899',
+    imageUrl: '/images/19.jpg',
+  },
+  {
+    id: 10,
+    title: 'We Can Bearly Wait Blue & Gold Baby Shower',
+    price: '₹3,199',
+    imageUrl: '/images/20.jpg',
+  },
+  {
+    id: 11,
+    title: 'Traditional Sage & Gold Mundan Ceremony Arch',
+    price: '₹3,499',
+    imageUrl: '/images/22.jpg',
+  },
+  {
+    id: 12,
+    title: 'Seemant Sanskar Lavender & Pink Backdrop',
+    price: '₹3,999',
+    imageUrl: '/images/24.jpg',
   }
 ];
 
